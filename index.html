@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <title>MyMail Cloud</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="aurora aurora-one"></div>
+  <div class="aurora aurora-two"></div>
+  <div class="noise"></div>
+
+  <main id="loginView" class="login-shell">
+    <section class="brand-panel">
+      <div class="logo">M</div>
+      <span class="eyebrow">UNIVERSAL INBOX</span>
+      <h1>Every inbox.<br><span>One beautiful place.</span></h1>
+      <p>Connect Gmail or an IMAP/SMTP provider, read messages, and send mail from one interface.</p>
+      <div class="feature-row">
+        <span>✦ Gmail OAuth</span><span>✦ IMAP sync</span><span>✦ SMTP send</span>
+      </div>
+    </section>
+
+    <section class="login-card glass">
+      <div class="card-heading">
+        <h2>Connect an account</h2>
+        <p>Choose your mail provider.</p>
+      </div>
+
+      <button id="gmailButton" class="provider-button gmail">
+        <span class="provider-icon">G</span>
+        <span><b>Continue with Gmail</b><small>Secure Google OAuth</small></span>
+        <i>→</i>
+      </button>
+
+      <div class="divider"><span>or use an app password</span></div>
+
+      <form id="connectForm">
+        <label>Provider
+          <select id="provider">
+            <option value="yahoo">Yahoo</option>
+            <option value="icloud">iCloud</option>
+            <option value="outlook">Outlook / Microsoft</option>
+            <option value="rambler">Rambler</option>
+            <option value="custom">Custom IMAP / SMTP</option>
+          </select>
+        </label>
+        <label>Email address
+          <input id="connectEmail" type="email" autocomplete="username" placeholder="you@example.com" required>
+        </label>
+        <label>App password
+          <input id="connectPassword" type="password" autocomplete="current-password" placeholder="Provider app password" required>
+        </label>
+
+        <div id="customFields" class="custom-fields hidden">
+          <div class="two-col">
+            <label>IMAP host<input id="imapHost" placeholder="imap.example.com"></label>
+            <label>IMAP port<input id="imapPort" type="number" value="993"></label>
+          </div>
+          <label class="check"><input id="imapSecure" type="checkbox" checked> Secure IMAP (TLS)</label>
+          <div class="two-col">
+            <label>SMTP host<input id="smtpHost" placeholder="smtp.example.com"></label>
+            <label>SMTP port<input id="smtpPort" type="number" value="465"></label>
+          </div>
+          <label class="check"><input id="smtpSecure" type="checkbox" checked> Secure SMTP (TLS)</label>
+        </div>
+
+        <button class="primary" type="submit">Connect mailbox</button>
+      </form>
+      <p class="security-note">Use an app-specific password when your provider supports it. Never use this starter as a public service without replacing its session storage and credential handling.</p>
+      <div id="loginStatus" class="status"></div>
+    </section>
+  </main>
+
+  <main id="appView" class="mail-app hidden">
+    <aside class="sidebar glass">
+      <div class="side-brand"><div class="logo small">M</div><b>MyMail</b></div>
+      <button id="composeButton" class="compose">＋ Compose</button>
+      <nav>
+        <button class="nav-item active">▣ <span>Inbox</span></button>
+        <button class="nav-item disabled">☆ <span>Starred</span></button>
+        <button class="nav-item disabled">◷ <span>Scheduled</span></button>
+        <button class="nav-item disabled">➤ <span>Sent</span></button>
+      </nav>
+      <div class="domain-card">
+        <small>Your custom address</small>
+        <b id="customAddress">you@mymail.com</b>
+        <span>Requires a real domain and mail host.</span>
+      </div>
+      <button id="logoutButton" class="logout">Disconnect</button>
+    </aside>
+
+    <section class="mail-column glass">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">CONNECTED INBOX</span>
+          <h2 id="accountEmail">Mailbox</h2>
+        </div>
+        <div class="top-actions">
+          <input id="searchInput" type="search" placeholder="Search loaded mail">
+          <button id="refreshButton" class="icon-button" title="Refresh">↻</button>
+        </div>
+      </header>
+      <div id="messageList" class="message-list">
+        <div class="empty-state"><div class="loader"></div><p>Loading your inbox…</p></div>
+      </div>
+    </section>
+
+    <section class="reader glass">
+      <div id="readerEmpty" class="reader-empty">
+        <div class="mail-art">✉</div>
+        <h3>Select a message</h3>
+        <p>Your email will appear here.</p>
+      </div>
+      <article id="readerContent" class="hidden">
+        <button id="closeReader" class="mobile-close">← Back</button>
+        <span id="readDate" class="read-date"></span>
+        <h2 id="readSubject"></h2>
+        <div class="read-meta"><b id="readFrom"></b><span id="readTo"></span></div>
+        <pre id="readBody"></pre>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="composeDialog">
+    <form id="sendForm" method="dialog">
+      <header><div><span class="eyebrow">NEW MESSAGE</span><h2>Compose</h2></div><button id="closeCompose" type="button">×</button></header>
+      <label>To<input id="sendTo" type="email" required placeholder="friend@example.com"></label>
+      <label>Subject<input id="sendSubject" placeholder="What is this about?"></label>
+      <label>Message<textarea id="sendBody" required placeholder="Write your message…"></textarea></label>
+      <footer><span id="sendStatus"></span><button class="primary" type="submit">Send message ➤</button></footer>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
